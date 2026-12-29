@@ -31,6 +31,3 @@ jobs:
 
       - name: Deploy Databricks Job
         run: databricks bundle deploy --target dev
-
-      - name: Run Databricks Job
-        run: databricks bundle run demo_employee_job --target dev
