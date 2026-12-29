@@ -6,10 +6,26 @@ resources:
     demo_employee_job:
       name: demo_employee_job_github
 
+      parameters:
+        - name: department
+          default: IT
+
       tasks:
         - task_key: employee_processing
           notebook_task:
             notebook_path: ./jobs/job_demo_notebook.py
+
+    demo_customer_job:
+      name: demo_customer_job_github
+
+      parameters:
+        - name: status
+          default: Active
+
+      tasks:
+        - task_key: customer_processing
+          notebook_task:
+            notebook_path: ./jobs/customer_notebook.py
 
 targets:
   dev:
