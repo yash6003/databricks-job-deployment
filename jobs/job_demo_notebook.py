@@ -1,6 +1,5 @@
 # Databricks notebook source
 
-
 from pyspark.sql.functions import col, current_timestamp
 
 # Step 2: Create sample data
