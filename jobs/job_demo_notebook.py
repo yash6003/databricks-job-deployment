@@ -1,6 +1,6 @@
 # Databricks notebook source
 
-# Step 1: Import required functions
+
 from pyspark.sql.functions import col, current_timestamp
 
 # Step 2: Create sample data
