@@ -1,8 +1,18 @@
 # Databricks notebook source
 
-from pyspark.sql.functions import col, current_timestamp
+from pyspark.sql.functions import current_timestamp
 
-# Step 2: Create sample data
+# COMMAND ----------
+
+# Read job parameter
+dbutils.widgets.text("department", "IT")
+
+department = dbutils.widgets.get("department")
+
+print(f"Selected Department: {department}")
+
+# COMMAND ----------
+
 data = [
     (101, "Rahul", "IT", 50000),
     (102, "Amit", "HR", 45000),
@@ -14,17 +24,15 @@ columns = ["emp_id", "emp_name", "department", "salary"]
 
 df = spark.createDataFrame(data, columns)
 
-# Step 3: Display the data
-display(df)
+# COMMAND ----------
 
-# Step 4: Add processing timestamp
-final_df = df.withColumn(
+filtered_df = df.filter(df.department == department)
+
+final_df = filtered_df.withColumn(
     "processed_at",
     current_timestamp()
 )
 
-# Step 5: Display processed data
 display(final_df)
 
-# Step 6: Print completion message
-print("Databricks Job executed successfully!")
+print("Employee processing completed successfully!")
