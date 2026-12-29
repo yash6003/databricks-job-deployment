@@ -9,7 +9,7 @@ resources:
       tasks:
         - task_key: employee_processing
           notebook_task:
-            notebook_path: ./job_demo_notebook.py
+            notebook_path: ./jobs/job_demo_notebook.py
 
 targets:
   dev:
