@@ -1,3 +1,5 @@
+# Databricks notebook source
+
 # Step 1: Import required functions
 from pyspark.sql.functions import col, current_timestamp
 
